@@ -2,8 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.bergie.inconvenientinventory.mixin",
-  "refmap": "${mod_id}.refmap.json",
-  "compatibilityLevel": "JAVA_18",
+  "compatibilityLevel": "JAVA_25",
   "mixins": [],
   "client": [
     "AbstractContainerScreenMixin",
@@ -12,6 +11,9 @@
   "server": [],
   "injectors": {
     "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
   }
 }
 
