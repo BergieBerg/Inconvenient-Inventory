@@ -77,11 +77,12 @@ public class ModConfig {
                 config.set("dropMode", "DROP_SINGLE_ONLY");
                 needsSave = true;
             }
-            config.setComment("dropMode", "Behavior of the drop key (Q) inside inventory:\n" +
-                    "  'DROP_SINGLE_ONLY' - Press, Ctrl+Q, and holding drops only 1 item\n" +
-                    "  'DISABLED' - Drop key is blocked inside inventory completely\n" +
-                    "  'VANILLA' - Default vanilla behavior\n" +
-                    "  (Clicking outside inventory always allows dropping items)");
+            config.setComment("dropMode", """
+                    Behavior of the drop key (Q) inside inventory:
+                      'DROP_SINGLE_ONLY' - Press, Ctrl+Q, and holding drops only 1 item
+                      'DISABLED' - Drop key is blocked inside inventory completely
+                      'VANILLA' - Default vanilla behavior
+                      (Clicking outside inventory always allows dropping items)""");
 
             String dropModeStr = config.get("dropMode");
             try {
