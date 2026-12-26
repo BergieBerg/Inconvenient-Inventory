@@ -3,8 +3,10 @@
   "minVersion": "0.8",
   "package": "com.bergie.inconvenientinventory.mixin",
   "compatibilityLevel": "JAVA_25",
+  "mixinextras": {"minVersion":  "0.5.5"},
   "mixins": [],
   "client": [
+    "MinecraftMixin",
     "InventoryMixin",
     "AbstractContainerScreenMixin",
     "KeyboardHandlerMixin"
