@@ -19,6 +19,7 @@ public class ModConfig {
     public boolean disableDoubleClick = true;
     public boolean disableHotbarSwapping = true;
     public boolean disableMouseDragging = true;
+    public boolean dropItemsWhenClosingInventory = true;
     public DropMode dropMode = DropMode.DROP_SINGLE_ONLY;
 
     public static ModConfig get() {
@@ -72,6 +73,13 @@ public class ModConfig {
             }
             config.setComment("disableMouseDragging", "Disables dragging the mouse to spread/distribute items across slots");
             instance.disableMouseDragging = config.get("disableMouseDragging");
+
+            if (!config.contains("dropItemsWhenClosingInventory")) {
+                config.set("dropItemsWhenClosingInventory", true);
+                needsSave = true;
+            }
+            config.setComment("dropItemsWhenClosingInventory", "Throw items that were in a crafting grid on the ground");
+            instance.dropItemsWhenClosingInventory = config.get("dropItemsWhenClosingInventory");
 
             if (!config.contains("dropMode")) {
                 config.set("dropMode", "DROP_SINGLE_ONLY");
