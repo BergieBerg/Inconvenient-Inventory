@@ -1,6 +1,7 @@
 package com.bergie.inconvenientinventory.mixin;
 
 import com.bergie.inconvenientinventory.Constants;
+import com.bergie.inconvenientinventory.config.ModConfig;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
@@ -11,8 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-
-import static com.bergie.inconvenientinventory.InputState.dropKeyHeld;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
@@ -34,23 +33,27 @@ public class MinecraftMixin {
             )
     )
     private boolean debounceDropKey(boolean original){
-        if (!this.options.keyDrop.isDown()){
-            dropKeyTriggeredThisPress = false;
-            if (original) {
+        ModConfig config = ModConfig.get();
+        if (config.dropMode == ModConfig.DropMode.DROP_SINGLE_ONLY || config.dropMode == ModConfig.DropMode.DISABLED) {
+            if (!this.options.keyDrop.isDown()){
+                dropKeyTriggeredThisPress = false;
+                if (original) {
+                    while (this.options.keyDrop.consumeClick()) {}
+                }
+                return false;
+            }
+            if(original){
+                if (!dropKeyTriggeredThisPress) {
+                    dropKeyTriggeredThisPress = true;
+                    Constants.LOG.info("Drop key pressed");
+                    return true;
+                }
                 while (this.options.keyDrop.consumeClick()) {}
+                return false;
             }
             return false;
         }
-        if(original){
-            if (!dropKeyTriggeredThisPress) {
-                dropKeyTriggeredThisPress = true;
-                Constants.LOG.info("Drop key pressed");
-                return true;
-            }
-            while (this.options.keyDrop.consumeClick()) {}
-            return false;
-        }
-        return false;
+        return original;
     }
 
 
