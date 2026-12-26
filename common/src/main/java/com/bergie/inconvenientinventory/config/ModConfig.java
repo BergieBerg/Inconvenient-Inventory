@@ -19,6 +19,8 @@ public class ModConfig {
     public boolean disableDoubleClick = true;
     public boolean disableHotbarSwapping = true;
     public boolean disableMouseDragging = true;
+    public boolean disableFastDrop = true;
+    public boolean disableDropStack = true;
     public boolean dropItemsWhenClosingInventory = true;
     public DropMode dropMode = DropMode.DROP_SINGLE_ONLY;
 
@@ -29,8 +31,7 @@ public class ModConfig {
         return instance;
     }
 
-    private static <T> boolean addConfig(CommentedFileConfig config, String path, T defValue, String comment){
-        boolean needsSave = false;
+    private static <T> boolean addConfig(Boolean needsSave, CommentedFileConfig config, String path, T defValue, String comment){
         if (!config.contains(path)) {
             config.set(path, defValue);
             needsSave = true;
@@ -56,27 +57,35 @@ public class ModConfig {
             boolean needsSave = false;
 
             // Ensure every key exists, write default if missing, and apply comments
-            addConfig(config, "disableShiftClick", true,
+            needsSave = addConfig(needsSave, config, "disableShiftClick", true,
                     "Disables shift-clicking (converts to a single pickup click)");
             instance.disableShiftClick = config.get("disableShiftClick");
 
-            addConfig(config, "disableDoubleClick", true,
+            needsSave = addConfig(needsSave, config, "disableDoubleClick", true,
                     "Disables double-clicking to gather items (converts to a single pickup click)");
             instance.disableDoubleClick = config.get("disableDoubleClick");
 
-            addConfig(config, "disableHotbarSwapping", true,
+            needsSave = addConfig(needsSave, config, "disableHotbarSwapping", true,
                     "Disables swapping items into hotbar using number keys (1-9) or offhand key (F)");
             instance.disableHotbarSwapping = config.get("disableHotbarSwapping");
 
-            addConfig(config, "disableMouseDragging", true,
+            needsSave = addConfig(needsSave, config, "disableMouseDragging", true,
                     "Disables dragging the mouse to spread/distribute items across slots");
             instance.disableMouseDragging = config.get("disableMouseDragging");
 
-            addConfig(config, "dropItemsWhenClosingInventory", true,
+            needsSave = addConfig(needsSave, config, "disableDropStack", true,
+                    "Disables dropping an entire stack when holding control and pressing the drop button outside of the inventory");
+            instance.disableDropStack = config.get("disableDropStack");
+
+            needsSave = addConfig(needsSave, config, "disableFastDrop", true,
+                    "Disables dropping multiple items when holding the drop button outside of the inventory");
+            instance.disableFastDrop = config.get("disableFastDrop");
+
+            needsSave = addConfig(needsSave, config, "dropItemsWhenClosingInventory", true,
                     "Throw items that were in a crafting grid on the ground");
             instance.dropItemsWhenClosingInventory = config.get("dropItemsWhenClosingInventory");
 
-            addConfig(config, "dropMode", "DROP_SINGLE_ONLY", """
+            needsSave = addConfig(needsSave, config, "dropMode", "DROP_SINGLE_ONLY", """
                     Behavior of the drop key (Q) inside inventory:
                       'DROP_SINGLE_ONLY' - Press, Ctrl+Q, and holding drops only 1 item
                       'DISABLED' - Drop key is blocked inside inventory completely

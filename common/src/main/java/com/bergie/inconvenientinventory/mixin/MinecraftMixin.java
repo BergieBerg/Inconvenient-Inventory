@@ -1,6 +1,5 @@
 package com.bergie.inconvenientinventory.mixin;
 
-import com.bergie.inconvenientinventory.Constants;
 import com.bergie.inconvenientinventory.config.ModConfig;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
@@ -35,7 +34,7 @@ public class MinecraftMixin {
     )
     private boolean debounceDropKey(boolean original){
         ModConfig config = ModConfig.get();
-        if (config.dropMode == ModConfig.DropMode.DROP_SINGLE_ONLY || config.dropMode == ModConfig.DropMode.DISABLED) {
+        if (config.disableFastDrop) {
             if (!this.options.keyDrop.isDown()){
                 dropKeyTriggeredThisPress = false;
                 if (original) {
@@ -65,7 +64,7 @@ public class MinecraftMixin {
     )
     private boolean cancelControl(boolean p_108701_) {
         ModConfig config = ModConfig.get();
-        if (config.dropMode == ModConfig.DropMode.DROP_SINGLE_ONLY || config.dropMode == ModConfig.DropMode.DISABLED) {
+        if (config.disableDropStack) {
             return false;
         }
         return p_108701_;
